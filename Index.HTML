@@ -1,17 +1,84 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <title>BilliardZ</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BilliardZ | Smart Management System</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>BilliardZ 🎱</h1>
-  <p>Selamat datang di web billiard saya</p>
+    <nav>
+        <div class="nav-container">
+            <h1 class="logo">BilliardZ</h1>
+            <div id="nav-actions">
+                </div>
+        </div>
+    </nav>
 
-  <button onclick="startGame()">Mulai Main</button>
+    <main class="container">
+        
+        <section id="view-guest" class="view">
+            <header class="text-center mb-10">
+                <h2 class="section-title">Ketersediaan Meja</h2>
+                <p class="section-subtitle">Pilih meja favoritmu dan mulai bermain.</p>
+            </header>
 
-  <script src="script.js"></script>
+            <div id="table-grid" class="table-grid">
+                </div>
+        </section>
+
+        <section id="view-login" class="view hidden">
+            <div class="auth-card">
+                <h2 class="text-center">Selamat Datang Kembali</h2>
+                <p class="text-center mb-6">Silakan masuk ke akun BilliardZ Anda</p>
+                
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" class="input-field" placeholder="Masukkan username">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" class="input-field" placeholder="Masukkan password">
+                </div>
+                
+                <button id="btn-login" class="btn btn-primary">Masuk</button>
+                <button id="btn-back" class="btn btn-ghost">Kembali ke Beranda</button>
+            </div>
+        </section>
+
+        <section id="view-admin" class="view hidden">
+            <div class="admin-header">
+                <h2>Admin Control Panel</h2>
+                <p>Kelola sesi aktif dan operasional billiard.</p>
+            </div>
+
+            <div class="admin-grid">
+                <div class="admin-card main-panel">
+                    <h3>Sesi Berjalan (Live)</h3>
+                    <div id="admin-session-list" class="session-list">
+                        </div>
+                </div>
+
+                <div class="admin-card sidebar-panel">
+                    <h3>Aksi Cepat</h3>
+                    <div class="quick-actions">
+                        <button id="btn-reset-data" class="btn btn-danger">Reset Semua Data Sesi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 BilliardZ. Dibuat dengan dedikasi untuk komunitas.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
