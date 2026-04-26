@@ -3,71 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BilliardZ | Smart Management System</title>
+    <title>BilliardZ | Premium Cue & Accessories Store</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav>
-        <div class="nav-container">
-            <h1 class="logo">BilliardZ</h1>
-            <div id="nav-actions">
-                </div>
-        </div>
-    </nav>
+    <header class="main-header">
+        <nav class="nav-container">
+            <div class="nav-left">
+                <h1 class="logo">BilliardZ</h1>
+            </div>
+            
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showView('catalog')" class="active">Katalog</a></li>
+                    <li><a href="#" onclick="showView('about')">Tentang Kami</a></li>
+                    <li><a href="#" onclick="showView('admin')">Admin Panel</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-right" id="nav-actions">
+                <button class="cart-trigger" onclick="showView('cart')">
+                    <span class="icon">🛒</span>
+                    <span id="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="promo-banner">
+        <p>Gratis Ongkir se-Indonesia untuk pembelian stik di atas Rp 5.000.000! 🚚</p>
+    </section>
 
     <main class="container">
         
-        <section id="view-guest" class="view">
-            <header class="text-center mb-10">
-                <h2 class="section-title">Ketersediaan Meja</h2>
-                <p class="section-subtitle">Pilih meja favoritmu dan mulai bermain.</p>
-            </header>
+        <section id="view-catalog" class="view">
+            <div class="store-layout">
+                <aside class="filter-sidebar">
+                    <h3>Filter Produk</h3>
+                    <div class="filter-group">
+                        <h4>Kategori Material</h4>
+                        <label><input type="checkbox" name="cat" value="Carbon"> Carbon Fiber</label>
+                        <label><input type="checkbox" name="cat" value="Wood"> Premium Wood</label>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Range Harga</h4>
+                        <select id="filter-price" class="input-field">
+                            <option value="all">Semua Harga</option>
+                            <option value="low">Di bawah 5jt</option>
+                            <option value="mid">5jt - 10jt</option>
+                            <option value="high">Di atas 10jt</option>
+                        </select>
+                    </div>
+                </aside>
 
-            <div id="table-grid" class="table-grid">
+                <div class="product-content">
+                    <div class="content-header">
+                        <h2>Koleksi Stik Profesional</h2>
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="Cari merk atau tipe stik..." onkeyup="searchProduct()">
+                        </div>
+                    </div>
+                    
+                    <div id="product-grid" class="table-grid">
+                        </div>
                 </div>
+            </div>
         </section>
 
-        <section id="view-login" class="view hidden">
-            <div class="auth-card">
-                <h2 class="text-center">Selamat Datang Kembali</h2>
-                <p class="text-center mb-6">Silakan masuk ke akun BilliardZ Anda</p>
-                
-                <div class="form-group">
-                    <label>Username</label>
-                    <input type="text" id="login-username" class="input-field" placeholder="Masukkan username">
+        <section id="view-cart" class="view hidden">
+            <div class="cart-container">
+                <div class="cart-header">
+                    <h2>Keranjang Belanja Anda</h2>
+                    <button class="btn-text" onclick="showView('catalog')">← Lanjut Belanja</button>
                 </div>
                 
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="login-password" class="input-field" placeholder="Masukkan password">
+                <div class="cart-layout">
+                    <div class="cart-items-list" id="cart-items">
+                        </div>
+                    
+                    <div class="cart-summary-card">
+                        <h3>Ringkasan Pesanan</h3>
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span id="subtotal">Rp 0</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Pajak (PPN 11%)</span>
+                            <span id="tax">Rp 0</span>
+                        </div>
+                        <hr>
+                        <div class="summary-line total">
+                            <span>Total Akhir</span>
+                            <span id="grand-total">Rp 0</span>
+                        </div>
+                        <button class="btn btn-primary btn-large" onclick="checkout()">Proses Pembayaran</button>
+                    </div>
                 </div>
-                
-                <button id="btn-login" class="btn btn-primary">Masuk</button>
-                <button id="btn-back" class="btn btn-ghost">Kembali ke Beranda</button>
             </div>
         </section>
 
         <section id="view-admin" class="view hidden">
-            <div class="admin-header">
-                <h2>Admin Control Panel</h2>
-                <p>Kelola sesi aktif dan operasional billiard.</p>
-            </div>
-
-            <div class="admin-grid">
-                <div class="admin-card main-panel">
-                    <h3>Sesi Berjalan (Live)</h3>
-                    <div id="admin-session-list" class="session-list">
+            <div class="admin-wrapper">
+                <h2>Manajemen Inventaris (Admin)</h2>
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Input Produk Baru</h3>
+                        <div class="form-grid">
+                            <input type="text" id="admin-p-name" placeholder="Nama Model Stik" class="input-field">
+                            <input type="text" id="admin-p-brand" placeholder="Merk (Predator, Mezz, dll)" class="input-field">
+                            <input type="number" id="admin-p-price" placeholder="Harga Jual (Rp)" class="input-field">
+                            <select id="admin-p-cat" class="input-field">
+                                <option value="Wood">Maple/Rosewood</option>
+                                <option value="Carbon">Carbon Fiber</option>
+                            </select>
+                            <input type="text" id="admin-p-weight" placeholder="Berat (contoh: 19oz)" class="input-field">
+                            <input type="text" id="admin-p-tip" placeholder="Ukuran Tip (contoh: 12.5mm)" class="input-field">
                         </div>
-                </div>
-
-                <div class="admin-card sidebar-panel">
-                    <h3>Aksi Cepat</h3>
-                    <div class="quick-actions">
-                        <button id="btn-reset-data" class="btn btn-danger">Reset Semua Data Sesi</button>
+                        <button class="btn btn-primary" onclick="handleAdminAdd()">Tambah ke Katalog</button>
                     </div>
                 </div>
             </div>
@@ -75,8 +131,27 @@
 
     </main>
 
-    <footer>
-        <p>&copy; 2026 BilliardZ. Dibuat dengan dedikasi untuk komunitas.</p>
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body" id="modal-detail">
+                </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h4>BilliardZ Store</h4>
+                <p>Penyedia alat billiard kelas dunia sejak 2026.</p>
+            </div>
+            <div class="footer-social">
+                <p>Ikuti kami: @BilliardZ_Store</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BilliardZ Indonesia. All Rights Reserved.</p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
