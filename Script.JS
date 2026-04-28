@@ -1,9 +1,9 @@
 // --- 1. DATA INITIALIZATION ---
 const INITIAL_PRODUCTS = [
-    { id: 'P1', name: 'Predator Revo Limited Edition', brand: 'Predator', cat: 'Carbon', price: 15500000, weight: '19oz', tip: '12.4mm', img: 'asset/predator revo img.jpg' },
-    { id: 'P2', name: 'Mezz EC9-W White', brand: 'Mezz', cat: 'Wood', price: 8250000, weight: '19.5oz', tip: '12.5mm', img: 'https://images.unsplash.com/photo-1544192240-42375673493e?q=80&w=500' },
-    { id: 'P3', name: 'Fury Sporty Series S1', brand: 'Fury', cat: 'Wood', price: 2800000, weight: '19oz', tip: '13mm', img: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=500' },
-    { id: 'P4', name: 'Cuetec Cynergy SVB', brand: 'Cuetec', cat: 'Carbon', price: 12000000, weight: '19oz', tip: '12.5mm', img: 'https://images.unsplash.com/photo-1544192240-42375673493e?q=80&w=500' }
+    { id: 'P1', name: 'Predator SP 2 Revo Cur 2', brand: 'Predator', cat: 'Carbon', price: 15500000, weight: '19oz', tip: '12.4mm', img: 'asset/predator revo img.jpg' },
+    { id: 'P2', name: 'Mezz EC9-WMK', brand: 'Mezz', cat: 'Wood', price: 8250000, weight: '19.5oz', tip: '12.5mm', img: 'asset/EC9-WMK.jpg' },
+    { id: 'P3', name: 'Fury Sporty CW 3', brand: 'Fury', cat: 'Wood', price: 2800000, weight: '19oz', tip: '13mm', img: 'asset/Fury CW 3.jpg' },
+    { id: 'P4', name: 'Cuetec Cynergy SVB', brand: 'Cuetec', cat: 'Carbon', price: 12000000, weight: '19oz', tip: '12.5mm', img: 'asset/Cuetech SVB GEN 2.jpg' }
 ];
 
 // --- 2. STATE MANAGEMENT ---
@@ -145,7 +145,7 @@ function openProductModal(id) {
 
     content.innerHTML = `
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
-            <div class="product-img-box" style="height: 400px; background: #1e293b; border-radius: 12px; overflow: hidden;">
+            <div class="product-img-box" style="height: 400px; background: #1e293b; border-radius: 20px; overflow: hidden;">
                 <img src="${p.img}" alt="${p.name}" 
                      style="width: 100%; height: 100%; object-fit: cover;"
                      onerror="this.style.display='none'; this.parentElement.innerHTML='Gambar Tidak Ditemukan';">
