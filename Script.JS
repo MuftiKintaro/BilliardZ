@@ -1,6 +1,6 @@
 // --- 1. DATA INITIALIZATION ---
 const INITIAL_PRODUCTS = [
-    { id: 'P1', name: 'Predator Revo Limited Edition', brand: 'Predator', cat: 'Carbon', price: 15500000, weight: '19oz', tip: '12.4mm', img: 'https://images.unsplash.com/photo-1628035252839-8f4301736636?q=80&w=500' },
+    { id: 'P1', name: 'Predator Revo Limited Edition', brand: 'Predator', cat: 'Carbon', price: 15500000, weight: '19oz', tip: '12.4mm', img: 'asset/predator revo img.jpg' },
     { id: 'P2', name: 'Mezz EC9-W White', brand: 'Mezz', cat: 'Wood', price: 8250000, weight: '19.5oz', tip: '12.5mm', img: 'https://images.unsplash.com/photo-1544192240-42375673493e?q=80&w=500' },
     { id: 'P3', name: 'Fury Sporty Series S1', brand: 'Fury', cat: 'Wood', price: 2800000, weight: '19oz', tip: '13mm', img: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=500' },
     { id: 'P4', name: 'Cuetec Cynergy SVB', brand: 'Cuetec', cat: 'Carbon', price: 12000000, weight: '19oz', tip: '12.5mm', img: 'https://images.unsplash.com/photo-1544192240-42375673493e?q=80&w=500' }
@@ -37,8 +37,11 @@ function renderCatalog(data) {
     grid.innerHTML = data.map(p => `
         <div class="card">
             <div class="product-img-box">
-                <span style="color: var(--text-muted)">${p.brand}</span>
+                <img src="${p.img}" alt="${p.name}" 
+                     style="width: 100%; height: 100%; object-fit: cover;" 
+                     onerror="this.onerror=null; this.innerHTML='Image Not Found';">
             </div>
+            
             <span class="badge badge-available">${p.cat}</span>
             <h3 style="margin: 10px 0 5px 0">${p.name}</h3>
             <p style="color: var(--text-muted); font-size: 0.8rem">Spec: ${p.weight} | ${p.tip}</p>
@@ -134,6 +137,7 @@ function updateCartUI() {
 }
 
 // --- 6. MODAL LOGIC ---
+// Cari fungsi openProductModal di script.js
 function openProductModal(id) {
     const p = products.find(item => item.id === id);
     const modal = document.getElementById('product-modal');
@@ -141,7 +145,12 @@ function openProductModal(id) {
 
     content.innerHTML = `
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
-            <div class="product-img-box" style="height: 300px;">IMAGE PLACEHOLDER</div>
+            <div class="product-img-box" style="height: 400px; background: #1e293b; border-radius: 12px; overflow: hidden;">
+                <img src="${p.img}" alt="${p.name}" 
+                     style="width: 100%; height: 100%; object-fit: cover;"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='Gambar Tidak Ditemukan';">
+            </div>
+            
             <div>
                 <h2 style="color: var(--primary); margin-bottom: 10px;">${p.name}</h2>
                 <p style="margin-bottom: 20px; color: var(--text-muted)">Merk: ${p.brand} | Kategori: ${p.cat}</p>
